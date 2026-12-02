@@ -1,11 +1,14 @@
 package main;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import dao.CategoryDAO;
 import dao.ProductDAO;
+import dao.UserDAO;
 import model.Category;
 import model.Product;
+import model.User;
 
 public class Main {
     public static void main(String[] args) {
@@ -19,12 +22,24 @@ public class Main {
         }
 
         try {
-            Product product = new Product(0, "Desk Lamp", 30000, 4, 1);
-            int result = new ProductDAO().insert(product);
-            System.out.println("result:" + result);
+            UserDAO userDAO = new UserDAO();
+            printUser(userDAO.findByNameAndPassword("admin", "admin"));
+            printUser(userDAO.findByNameAndPassword("user", "user"));
+            printUser(userDAO.findByNameAndPassword("admin", "wrong"));
+
+            List<Product> products = new ProductDAO().findInStock();
+            System.out.println(products.size() + " products in stock");
+            for (Product product : products) {
+                System.out.println(product.getName());
+            }
         } catch (SQLException e) {
-            System.err.println("Failed to add the product.");
+            System.err.println("Failed to check users and products in stock.");
             e.printStackTrace();
         }
+    }
+
+    private static void printUser(User user) {
+        System.out.println(user == null ? "There is no user with the name and password."
+                : "role:" + user.getRole());
     }
 }

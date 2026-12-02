@@ -33,7 +33,7 @@ public class ProductDetailServlet extends HttpServlet {
             throw new ServletException("Failed to get the product.", e);
         }
         if (product == null) {
-            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+            response.sendRedirect("products");
             return;
         }
 

@@ -39,6 +39,19 @@ public class ProductDAO {
         }
     }
 
+    public List<Product> findInStock() throws SQLException {
+        String sql = SELECT_PRODUCTS + " WHERE p.stock > 0 ORDER BY p.id";
+        List<Product> products = new ArrayList<>();
+        try (Connection connection = DBManager.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet results = statement.executeQuery()) {
+            while (results.next()) {
+                products.add(readProduct(results));
+            }
+        }
+        return products;
+    }
+
     public int insert(Product product) throws SQLException {
         String sql = "INSERT INTO product (name, price, stock, category_id) VALUES (?, ?, ?, ?)";
         try (Connection connection = DBManager.getConnection();
